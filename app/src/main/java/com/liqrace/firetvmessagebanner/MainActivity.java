@@ -55,5 +55,11 @@ public class MainActivity extends Activity {
         );
 
         setContentView(layout);
+        Intent serviceIntent = new Intent(this, BannerService.class);
+if (android.os.Build.VERSION.SDK_INT >= 26) {
+    startForegroundService(serviceIntent);
+} else {
+    startService(serviceIntent);
+}
     }
 }
