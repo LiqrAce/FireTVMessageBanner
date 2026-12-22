@@ -177,6 +177,12 @@ public class BannerService extends Service {
     }
 
     private void showBanner(String message) {
+    new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+        showBannerOnMain(message);
+    });
+}
+
+private void showBannerOnMain(String message) {
         if (!Settings.canDrawOverlays(this)) return;
         removeBanner();
 
